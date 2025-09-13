@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Which Harry Potter Character Are You?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Inter:wght@400;500;600&display=swap');
+        
+        .magical-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 50%, #581c87 100%);
+        }
+        
+        .character-card {
+            transition: all 0.3s ease;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .quiz-button {
+            transition: all 0.2s ease;
+        }
+        
+        .quiz-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .sparkle {
+            animation: sparkle 2s infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="magical-bg min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl md:text-6xl font-bold text-yellow-300 mb-4" style="font-family: 'Cinzel', serif;">
+                ⚡ Which Harry Potter Character Are You? ⚡
+            </h1>
+            <p class="text-xl text-white mb-6">Answer these magical questions to discover your Hogwarts match!</p>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="max-w-4xl mx-auto">
+            <!-- Start Screen -->
+            <div id="start-screen" class="text-center bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/20">
+                <div class="text-6xl mb-6 sparkle">🏰</div>
+                <h2 class="text-3xl font-bold text-white mb-6">Ready for Your Magical Journey?</h2>
+                <p class="text-lg text-white/90 mb-8">Click the button below to start discovering which Harry Potter character you're most like!</p>
+                <button onclick="startQuiz()" class="quiz-button bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-4 px-8 rounded-full text-xl shadow-lg">
+                    Start Quiz! ✨
+                </button>
+            </div>
+
+            <!-- Quiz Questions -->
+            <div id="quiz-screen" class="hidden">
+                <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/20">
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-white font-semibold">Question <span id="question-number">1</span> of 8</span>
+                            <div class="bg-white/20 rounded-full h-3 w-48">
+                                <div id="progress-bar" class="bg-yellow-400 h-3 rounded-full transition-all duration-300" style="width: 12.5%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 id="question-text" class="text-2xl font-bold text-white mb-8 text-center"></h3>
+                    
+                    <div id="answers-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Answer buttons will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div id="results-screen" class="hidden">
+                <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/20 text-center">
+                    <h2 class="text-3xl font-bold text-yellow-300 mb-6">Your Result!</h2>
+                    
+                    <div class="character-card bg-white rounded-2xl p-8 mb-6 max-w-2xl mx-auto">
+                        <div id="character-image" class="text-8xl mb-4"></div>
+                        <h3 id="character-name" class="text-3xl font-bold text-gray-800 mb-4"></h3>
+                        <p id="character-description" class="text-lg text-gray-700 leading-relaxed"></p>
+                    </div>
+                    
+                    <button onclick="restartQuiz()" class="quiz-button bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-3 px-6 rounded-full text-lg shadow-lg mr-4">
+                        Take Quiz Again! 🔄
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "What's your favorite magical subject?",
+                answers: [
+                    { text: "Defense Against the Dark Arts ⚔️", character: "harry" },
+                    { text: "Transfiguration 🔄", character: "hermione" },
+                    { text: "Care of Magical Creatures 🐉", character: "hagrid" },
+                    { text: "Potions 🧪", character: "snape" }
+                ]
+            },
+            {
+                question: "What would you do if you found a mysterious magical object?",
+                answers: [
+                    { text: "Study it carefully first 📚", character: "hermione" },
+                    { text: "Use it to help others 💝", character: "harry" },
+                    { text: "Keep it safe from harm 🛡️", character: "hagrid" },
+                    { text: "Analyze its power 🔍", character: "snape" }
+                ]
+            },
+            {
+                question: "What's your biggest strength?",
+                answers: [
+                    { text: "I'm very brave 🦁", character: "harry" },
+                    { text: "I love learning new things 🧠", character: "hermione" },
+                    { text: "I care about everyone 💕", character: "hagrid" },
+                    { text: "I'm very determined 💪", character: "snape" }
+                ]
+            },
+            {
+                question: "What's your favorite magical creature?",
+                answers: [
+                    { text: "Phoenix 🔥", character: "harry" },
+                    { text: "Owl 🦉", character: "hermione" },
+                    { text: "Dragon 🐲", character: "hagrid" },
+                    { text: "Snake 🐍", character: "snape" }
+                ]
+            },
+            {
+                question: "How do you solve problems?",
+                answers: [
+                    { text: "Follow my heart ❤️", character: "harry" },
+                    { text: "Think it through carefully 🤔", character: "hermione" },
+                    { text: "Ask friends for help 👥", character: "hagrid" },
+                    { text: "Work alone and focus 🎯", character: "snape" }
+                ]
+            },
+            {
+                question: "What would make you happiest?",
+                answers: [
+                    { text: "Helping save the day 🌟", character: "harry" },
+                    { text: "Getting perfect grades 📝", character: "hermione" },
+                    { text: "Making new friends 🤝", character: "hagrid" },
+                    { text: "Mastering difficult magic ⚡", character: "snape" }
+                ]
+            },
+            {
+                question: "What's your favorite place at Hogwarts?",
+                answers: [
+                    { text: "Gryffindor Common Room 🔥", character: "harry" },
+                    { text: "The Library 📖", character: "hermione" },
+                    { text: "Hagrid's Hut 🏠", character: "hagrid" },
+                    { text: "The Potions Classroom 🧪", character: "snape" }
+                ]
+            },
+            {
+                question: "What motivates you most?",
+                answers: [
+                    { text: "Protecting people I love 💖", character: "harry" },
+                    { text: "Learning and growing 🌱", character: "hermione" },
+                    { text: "Caring for others 🤗", character: "hagrid" },
+                    { text: "Proving myself 🏆", character: "snape" }
+                ]
+            }
+        ];
+
+        const characters = {
+            harry: {
+                name: "Harry Potter",
+                image: "⚡",
+                description: "You're brave, loyal, and always ready to help others! Like Harry, you have a strong sense of right and wrong and you're willing to stand up for what you believe in. You care deeply about your friends and family, and you're not afraid to face challenges head-on. Your courage and kind heart make you a natural leader!"
+            },
+            hermione: {
+                name: "Hermione Granger",
+                image: "📚",
+                description: "You're incredibly smart, curious, and love to learn new things! Like Hermione, you work hard, ask lots of questions, and always want to do your best. You're a loyal friend who uses your knowledge to help others. Your love of learning and problem-solving skills make you amazing at figuring things out!"
+            },
+            hagrid: {
+                name: "Hagrid",
+                image: "🐻",
+                description: "You're kind, caring, and love all living creatures! Like Hagrid, you have a big heart and always see the good in everyone. You're gentle, friendly, and love to help others feel welcome. Your warmth and compassion make everyone around you feel safe and loved!"
+            },
+            snape: {
+                name: "Professor Snape",
+                image: "🦇",
+                description: "You're determined, focused, and very good at the things you care about! Like Snape, you work hard to master your skills and you don't give up easily. You might seem serious on the outside, but you have a strong sense of loyalty and you care deeply about doing the right thing, even when it's difficult!"
+            }
+        };
+
+        let currentQuestion = 0;
+        let scores = { harry: 0, hermione: 0, hagrid: 0, snape: 0 };
+
+        function startQuiz() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('question-number').textContent = currentQuestion + 1;
+            document.getElementById('question-text').textContent = question.question;
+            
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+            
+            const answersContainer = document.getElementById('answers-container');
+            answersContainer.innerHTML = '';
+            
+            question.answers.forEach((answer, index) => {
+                const button = document.createElement('button');
+                button.className = 'quiz-button bg-white hover:bg-yellow-100 text-gray-800 font-semibold py-4 px-6 rounded-xl text-left shadow-lg border-2 border-transparent hover:border-yellow-400 transition-all duration-200';
+                button.innerHTML = answer.text;
+                button.onclick = () => selectAnswer(answer.character);
+                answersContainer.appendChild(button);
+            });
+        }
+
+        function selectAnswer(character) {
+            scores[character]++;
+            currentQuestion++;
+            
+            if (currentQuestion < questions.length) {
+                setTimeout(showQuestion, 300);
+            } else {
+                setTimeout(showResults, 300);
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+            
+            // Find the character with the highest score
+            let maxScore = 0;
+            let resultCharacter = 'harry';
+            
+            for (let character in scores) {
+                if (scores[character] > maxScore) {
+                    maxScore = scores[character];
+                    resultCharacter = character;
+                }
+            }
+            
+            const character = characters[resultCharacter];
+            document.getElementById('character-image').textContent = character.image;
+            document.getElementById('character-name').textContent = character.name;
+            document.getElementById('character-description').textContent = character.description;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            scores = { harry: 0, hermione: 0, hagrid: 0, snape: 0 };
+            document.getElementById('results-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97e80831806cbd7b',t:'MTc1Nzc3MDU3MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
